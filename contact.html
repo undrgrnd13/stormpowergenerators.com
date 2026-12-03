@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/styles.css?v=827550c">
   <!-- GoatCounter analytics (cookieless). INACTIVE until the site code is set; see README "Analytics". -->
   <script data-goatcounter="https://stormpower.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body class="bg-slate-950 text-slate-100 antialiased">
 
   <div class="fixed bottom-0 inset-x-0 z-50 bg-slate-900/95 backdrop-blur border-t border-slate-700 p-3 flex gap-2 md:hidden">
@@ -21,7 +21,7 @@
   <header class="bg-slate-950/90 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="images/logo.png" alt="Stormpower Generators" class="h-12 md:h-14 w-auto">
+        <picture><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" width="480" height="162" alt="Stormpower Generators" class="h-12 md:h-14 w-auto"></picture>
       </a>
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="index.html" class="hover:text-brand-500 transition">Home</a>
@@ -35,8 +35,8 @@
         <a href="tel:5612252535" class="text-sm font-semibold hover:text-brand-500 transition">561-225-2535</a><a href="sms:+15612252535" class="hidden xl:inline text-sm font-semibold hover:text-brand-500 transition">Text Us</a>
         <a href="contact.html#request" class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">Request Service</a>
       </div>
-      <button id="menuBtn" class="md:hidden text-slate-300 hover:text-white">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button id="menuBtn" class="md:hidden text-slate-300 hover:text-white" type="button" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+        <svg aria-hidden="true" focusable="false" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
     <div id="mobileNav" class="hidden md:hidden border-t border-slate-800 bg-slate-950">
@@ -49,7 +49,7 @@
         <a href="contact.html" class="text-brand-500">Contact</a>
       </div>
     </div>
-  </header>
+  </header><main id="main">
 
   <div class="bg-slate-900 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-5 py-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-slate-400">
@@ -93,21 +93,21 @@
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium mb-1.5 text-slate-300">Full Name *</label>
-              <input type="text" name="name" required class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
+              <label for="f-name" class="block text-sm font-medium mb-1.5 text-slate-300">Full Name *</label>
+              <input id="f-name" type="text" name="name" required class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1.5 text-slate-300">Phone Number *</label>
-              <input type="tel" name="phone" required class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
+              <label for="f-phone" class="block text-sm font-medium mb-1.5 text-slate-300">Phone Number *</label>
+              <input id="f-phone" type="tel" name="phone" required class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
             </div>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1.5 text-slate-300">Email Address</label>
-            <input type="email" name="email" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
+            <label for="f-email" class="block text-sm font-medium mb-1.5 text-slate-300">Email Address</label>
+            <input id="f-email" type="email" name="email" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500">
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1.5 text-slate-300">Preferred Contact Time</label>
-            <select name="preferred_time" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white">
+            <label for="f-time" class="block text-sm font-medium mb-1.5 text-slate-300">Preferred Contact Time</label>
+            <select id="f-time" name="preferred_time" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white">
               <option value="">Select a time...</option>
               <option value="Morning (8am-12pm)">Morning (8am–12pm)</option>
               <option value="Afternoon (12pm-5pm)">Afternoon (12pm–5pm)</option>
@@ -116,8 +116,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-3 text-slate-300">Services Interested In *</label>
-            <div class="space-y-2.5 text-sm">
+            <div id="f-services-label" class="block text-sm font-medium mb-3 text-slate-300">Services Interested In *</div>
+            <div role="group" aria-labelledby="f-services-label" class="space-y-2.5 text-sm">
               <label class="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" name="service[]" value="Maintenance Agreement / Free Inspection" class="rounded border-slate-600 text-brand-500 focus:ring-brand-500 bg-slate-950">
                 <span>Maintenance Agreement / Free Inspection</span>
@@ -154,8 +154,8 @@
             <p id="promo_applied" class="hidden mt-2 text-sm font-semibold text-brand-500" aria-live="polite"></p>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1.5 text-slate-300">Additional Details</label>
-            <textarea name="message" rows="4" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500" placeholder="Property address, generator size (kW), urgency, or any other details..."></textarea>
+            <label for="f-message" class="block text-sm font-medium mb-1.5 text-slate-300">Additional Details</label>
+            <textarea id="f-message" name="message" rows="4" class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 text-white placeholder-slate-500" placeholder="Property address, generator size (kW), urgency, or any other details..."></textarea>
           </div>
           <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-4 rounded-xl transition shadow-lg shadow-orange-500/20">Send Request – We’ll Call You Soon</button>
         </form>
@@ -199,16 +199,16 @@
     <div class="max-w-7xl mx-auto px-5">
       <div class="grid md:grid-cols-2 gap-5">
         <div class="rounded-2xl overflow-hidden aspect-[4/3]">
-          <img src="images/contact-photo-1.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Generac standby generator" class="w-full h-full object-cover">
+          <picture><source type="image/webp" srcset="images/contact-photo-1.webp"><img src="images/contact-photo-1.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Generac standby generator" class="w-full h-full object-cover"></picture>
         </div>
         <div class="rounded-2xl overflow-hidden aspect-[4/3]">
-          <img src="images/contact-photo-2.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Generator service work" class="w-full h-full object-cover">
+          <picture><source type="image/webp" srcset="images/contact-photo-2.webp"><img src="images/contact-photo-2.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Generator service work" class="w-full h-full object-cover"></picture>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="border-t border-slate-800 py-10 pb-24 md:pb-10">
+  </main><footer class="border-t border-slate-800 py-10 pb-24 md:pb-10">
     <div class="max-w-7xl mx-auto px-5">
       <div class="flex flex-col md:flex-row justify-between gap-6 text-sm text-slate-500">
         <div>
@@ -228,7 +228,7 @@
   <script>
     const btn = document.getElementById('menuBtn');
     const nav = document.getElementById('mobileNav');
-    btn.addEventListener('click', () => { nav.classList.toggle('hidden'); });
+    btn.addEventListener('click', () => { nav.classList.toggle('hidden'); btn.setAttribute('aria-expanded',nav.classList.contains('hidden')?'false':'true');btn.setAttribute('aria-label',nav.classList.contains('hidden')?'Open menu':'Close menu'); });
   </script>
   <script>
     // Preselect a service from ?service=... (e.g. contact.html?service=installation#request)
