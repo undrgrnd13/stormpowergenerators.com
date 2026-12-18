@@ -244,15 +244,14 @@
         other: 'Other'
       };
       var params = new URLSearchParams(window.location.search);
-      // Promo prefill from ?promo=... ; expired codes are ignored (dates are America/New_York, end = first day NOT valid)
-      var promoEnds = { SWITCH49: '2026-12-16' };
-      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      // Promo prefill from ?promo=...
+      var knownPromos = { SWITCH49: true };
       var promo = (params.get('promo') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
       var promoField = document.querySelector('input[name="promo_code"]');
-      if (promo && promoField && !(promoEnds[promo] && today >= promoEnds[promo])) promoField.value = promo;
-      // Known, unexpired promo from the URL: lock the field and show it as applied
+      if (promo && promoField) promoField.value = promo;
+      // Known promo from the URL: lock the field and show it as applied
       var promoNote = document.getElementById('promo_applied');
-      if (promo && promoField && promoEnds[promo] && today < promoEnds[promo]) {
+      if (promo && promoField && knownPromos[promo]) {
         promoField.readOnly = true;
         promoField.classList.add('border-brand-500'); promoField.style.borderColor = '#f97316'; // border-brand-500 is not in the compiled CSS
         if (promoNote) { promoNote.textContent = '\u2713 Code ' + promo + ' applied \u2014 $49 off.'; promoNote.classList.remove('hidden'); }
